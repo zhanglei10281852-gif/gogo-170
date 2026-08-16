@@ -125,7 +125,7 @@ func Find(steps []Step) (Result, bool, error) {
 	best := Result{Total: len(steps)}
 	found := false
 	for start := 0; start+MinSteps <= len(steps); start++ {
-		for end := start + MinSteps; end < len(steps); end++ {
+		for end := start + MinSteps; end <= len(steps); end++ {
 			window := steps[start:end]
 			mean, mswd, err := Mean(window)
 			if err != nil {
